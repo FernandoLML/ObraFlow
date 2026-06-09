@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ObraFlow | Gerenciador Inteligente de Obras e Materiais</title>
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Importe materiais de obras a partir de documentos por IA, vincule-os a etapas de construção e exporte listas de compras consolidadas em segundos com o ObraFlow.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="index.css">
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo-group">
+                <i data-lucide="hard-hat" class="logo-icon"></i>
+                <span class="logo-text">Obra<span class="highlight">Flow</span></span>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="#como-funciona" class="nav-link">Como Funciona</a>
+                <a href="dashboard.html" class="nav-link">Painel</a>
+                <a href="#recursos" class="nav-link">Recursos</a>
+                <a href="#precos" class="nav-link">Preços</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary">Entrar</button>
+                <a href="dashboard.html" class="btn btn-primary">Entrar no Painel</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge-new"><span class="badge-dot"></span> Novidade: Extração de PDFs com IA v2.4</span>
+                    <h1 class="hero-title">O gerenciamento de materiais da sua obra, <span class="text-gradient">simplificado.</span></h1>
+                    <p class="hero-subtitle">Importe orçamentos, projetos e listas de qualquer documento. Vincule os insumos às etapas da obra e gere listas de compras organizadas em minutos.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="dashboard.html" class="btn btn-primary btn-lg"><i data-lucide="layout-dashboard"></i> Acessar Painel Operacional</a>
+                        <a href="#como-funciona" class="btn btn-outline btn-lg">Como funciona?</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">+15k</span>
+                            <span class="stat-label">Obras Gerenciadas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">98.4%</span>
+                            <span class="stat-label">Precisão na Extração</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5x</span>
+                            <span class="stat-label">Mais Rápido</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image-container">
+                    <div class="hero-dashboard-mockup">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="mockup-title">ObraFlow — Dashboard Residencial Alfa</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-sidebar">
+                                <div class="sidebar-item active"><i data-lucide="layout-dashboard"></i>Painel</div>
+                                <div class="sidebar-item"><i data-lucide="file-text"></i>Documentos</div>
+                                <div class="sidebar-item"><i data-lucide="layers"></i>Etapas</div>
+                                <div class="sidebar-item"><i data-lucide="shopping-cart"></i>Compras</div>
+                            </div>
+                            <div class="mockup-content">
+                                <div class="content-header">
+                                    <h3>Cronograma de Insumos</h3>
+                                    <span class="status-badge">Em Andamento</span>
+                                </div>
+                                <div class="chart-simulation">
+                                    <div class="chart-bar-group">
+                                        <span class="bar-label">Fundação</span>
+                                        <div class="bar-container"><div class="bar-fill emerald" style="width: 85%;"></div></div>
+                                        <span class="bar-val">85%</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <span class="bar-label">Estrutura</span>
+                                        <div class="bar-container"><div class="bar-fill amber" style="width: 45%;"></div></div>
+                                        <span class="bar-val">45%</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <span class="bar-label">Alvenaria</span>
+                                        <div class="bar-container"><div class="bar-fill slate" style="width: 10%;"></div></div>
+                                        <span class="bar-val">10%</span>
+                                    </div>
+                                </div>
+                                <div class="recent-materials">
+                                    <h4>Materiais Recentes</h4>
+                                    <div class="material-row">
+                                        <span>Cimento CP-II (80 sacos)</span>
+                                        <span class="tag tag-success">Vinculado</span>
+                                    </div>
+                                    <div class="material-row">
+                                        <span>Vergalhão CA-50 10mm (120m)</span>
+                                        <span class="tag tag-success">Vinculado</span>
+                                    </div>
+                                    <div class="material-row">
+                                        <span>Tijolo Cerâmico (5000 un)</span>
+                                        <span class="tag tag-warning">Pendente</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Como Funciona Section -->
+        <section class="how-it-works-section" id="como-funciona">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Automatize o fluxo em 3 passos simples</h2>
+                    <p class="section-description">Esqueça as planilhas manuais e a digitação exaustiva de orçamentos. Veja como o ObraFlow transforma seu processo de compras.</p>
+                </div>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h3 class="step-title">Importe Documentos</h3>
+                        <p class="step-text">Envie PDFs de projetos, memoriais descritivos ou planilhas Excel. Nossa IA analisa e extrai todos os materiais e quantidades automaticamente.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h3 class="step-title">Vincule às Etapas</h3>
+                        <p class="step-text">Distribua e conecte cada insumo às respectivas etapas da obra (ex: Fundação, Alvenaria, Acabamento). Controle o cronograma de compras.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h3 class="step-title">Exporte a Lista</h3>
+                        <p class="step-text">Gere listas de compras consolidadas por etapa ou fornecedor com um único clique. Pronto para enviar para cotação de preços.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo Section -->
+        <section class="demo-section" id="demo">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Experimente Agora na Prática</h2>
+                    <p class="section-description">Faça um teste rápido do nosso simulador interativo abaixo. Sinta o poder da nossa ferramenta de gestão.</p>
+                </div>
+
+                <div class="interactive-simulator-card">
+                    <!-- Progress Tracker -->
+                    <div class="simulator-steps-indicator">
+                        <div class="indicator-step active" id="step-ind-1">
+                            <span class="step-dot">1</span>
+                            <span class="step-label">Upload de Documento</span>
+                        </div>
+                        <div class="indicator-line" id="step-line-1"></div>
+                        <div class="indicator-step" id="step-ind-2">
+                            <span class="step-dot">2</span>
+                            <span class="step-label">Vincular às Etapas</span>
+                        </div>
+                        <div class="indicator-line" id="step-line-2"></div>
+                        <div class="indicator-step" id="step-ind-3">
+                            <span class="step-dot">3</span>
+                            <span class="step-label">Exportar Lista</span>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Panels -->
+                    <div class="simulator-panels-container">
+                        
+                        <!-- Panel 1: Upload -->
+                        <div class="simulator-panel active" id="panel-step-1">
+                            <div class="upload-area" id="upload-dropzone">
+                                <i data-lucide="upload-cloud" class="upload-icon"></i>
+                                <h3>Arraste e solte o documento do seu projeto</h3>
+                                <p>Formatos suportados: PDF, XLSX, DOCX (Tamanho máx: 15MB)</p>
+                                <span class="upload-or">ou</span>
+                                <input type="file" id="file-input" style="display: none;" accept=".pdf,.xlsx,.docx,.csv">
+                                <button class="btn btn-secondary" onclick="document.getElementById('file-input').click()">Selecionar Arquivo</button>
+                                
+                                <div class="sample-action-container">
+                                    <p class="sample-tip">Não tem um arquivo no momento?</p>
+                                    <button class="btn btn-primary" id="btn-load-sample">
+                                        <i data-lucide="file-text"></i> Carregar Documento Demonstrativo
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Uploading / AI Scan animation -->
+                            <div class="scanning-overlay hidden" id="scanning-overlay">
+                                <div class="scanner-circle">
+                                    <i data-lucide="cpu" class="cpu-icon animate-pulse"></i>
+                                    <div class="scan-beam"></div>
+                                </div>
+                                <h3>Analisando estrutura do documento...</h3>
+                                <p id="scanning-status">Lendo linhas do arquivo e tabelas...</p>
+                                <div class="progress-container">
+                                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Link materials to stages -->
+                        <div class="simulator-panel" id="panel-step-2">
+                            <div class="panel-layout-grid">
+                                <!-- Col 1: Extracted Materials -->
+                                <div class="materials-column">
+                                    <div class="column-header">
+                                        <h4><i data-lucide="file-check-2"></i> Insumos Extraídos</h4>
+                                        <span class="badge" id="materials-count">5 itens</span>
+                                    </div>
+                                    <p class="column-instruction">Selecione um insumo e depois a etapa correspondente ao lado.</p>
+                                    <div class="materials-list" id="extracted-materials-list">
+                                        <!-- Dynamic JS Injection -->
+                                    </div>
+                                </div>
+
+                                <!-- Col 2: Action Link Area -->
+                                <div class="action-column">
+                                    <div class="selection-status-box" id="selection-status-box">
+                                        <p>Nenhum item selecionado</p>
+                                    </div>
+                                    <div class="link-action-indicator">
+                                        <i data-lucide="arrow-right-left" class="arrow-indicator-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Col 3: Construction Stages -->
+                                <div class="stages-column">
+                                    <div class="column-header">
+                                        <h4><i data-lucide="calendar-range"></i> Etapas da Obra</h4>
+                                    </div>
+                                    <p class="column-instruction">Clique na etapa desejada para vincular o insumo selecionado.</p>
+                                    <div class="stages-list">
+                                        <div class="stage-drop-card" data-stage="fundacao">
+                                            <div class="stage-header-info">
+                                                <h5><i data-lucide="cone" class="stage-icon"></i> 1. Fundação</h5>
+                                                <span class="stage-count-badge" id="badge-fundacao">0</span>
+                                            </div>
+                                            <div class="stage-materials-allocated" id="allocations-fundacao">
+                                                <span class="empty-text">Vazio</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="stage-drop-card" data-stage="alvenaria">
+                                            <div class="stage-header-info">
+                                                <h5><i data-lucide="brick-wall" class="stage-icon"></i> 2. Alvenaria</h5>
+                                                <span class="stage-count-badge" id="badge-alvenaria">0</span>
+                                            </div>
+                                            <div class="stage-materials-allocated" id="allocations-alvenaria">
+                                                <span class="empty-text">Vazio</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="stage-drop-card" data-stage="acabamento">
+                                            <div class="stage-header-info">
+                                                <h5><i data-lucide="paint-roller" class="stage-icon"></i> 3. Acabamento</h5>
+                                                <span class="stage-count-badge" id="badge-acabamento">0</span>
+                                            </div>
+                                            <div class="stage-materials-allocated" id="allocations-acabamento">
+                                                <span class="empty-text">Vazio</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="panel-actions-footer">
+                                <button class="btn btn-secondary" id="btn-back-to-1"><i data-lucide="arrow-left"></i> Voltar</button>
+                                <button class="btn btn-primary" id="btn-go-to-3" disabled>Avançar para Lista <i data-lucide="arrow-right"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: Export Shopping List -->
+                        <div class="simulator-panel" id="panel-step-3">
+                            <div class="export-success-container">
+                                <div class="success-icon-wrapper">
+                                    <i data-lucide="check-circle-2" class="success-icon animate-bounce"></i>
+                                </div>
+                                <h3>Tudo pronto! Lista estruturada por etapas</h3>
+                                <p>Sua lista de compras foi gerada com base nos insumos vinculados.</p>
+                            </div>
+
+                            <div class="shopping-list-preview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Item / Insumo</th>
+                                            <th>Quantidade</th>
+                                            <th>Etapa da Obra</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="shopping-list-tbody">
+                                        <!-- Dynamic JS Injection -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="export-actions">
+                                <button class="btn btn-secondary" id="btn-back-to-2"><i data-lucide="arrow-left"></i> Modificar Vínculos</button>
+                                <button class="btn btn-primary btn-lg btn-glow" id="btn-export-csv">
+                                    <i data-lucide="download"></i> Exportar Lista de Compras (CSV)
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recursos/Features Section -->
+        <section class="features-section" id="recursos">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Recursos completos para gestão sem dor de cabeça</h2>
+                    <p class="section-description">O ObraFlow oferece uma suíte completa de ferramentas que trazem previsibilidade e redução de custos.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item-card">
+                        <div class="feature-icon-box bg-emerald">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <h3>Inteligência Artificial OCR</h3>
+                        <p>Nossa IA lê tabelas complexas, PDFs digitalizados e anotações técnicas, convertendo dados confusos em itens estruturados e prontos para uso.</p>
+                    </div>
+
+                    <div class="feature-item-card">
+                        <div class="feature-icon-box bg-amber">
+                            <i data-lucide="refresh-cw"></i>
+                        </div>
+                        <h3>Vínculo Cronológico</h3>
+                        <p>Evite comprar tintas na fase de fundação. Planeje o fluxo de caixa comprando apenas os materiais necessários para a etapa vigente da obra.</p>
+                    </div>
+
+                    <div class="feature-item-card">
+                        <div class="feature-icon-box bg-blue">
+                            <i data-lucide="calculator"></i>
+                        </div>
+                        <h3>Estimativa Orçamentária</h3>
+                        <p>Insira valores de cotação e visualize imediatamente o custo total de cada etapa em gráficos dinâmicos de fácil leitura.</p>
+                    </div>
+
+                    <div class="feature-item-card">
+                        <div class="feature-icon-box bg-purple">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <h3>Compartilhamento Rápido</h3>
+                        <p>Envie listas de cotação diretamente para fornecedores via WhatsApp ou e-mail com layouts organizados e prontos para preenchimento de preços.</p>
+                    </div>
+
+                    <div class="feature-item-card">
+                        <div class="feature-icon-box bg-rose">
+                            <i data-lucide="history"></i>
+                        </div>
+                        <h3>Histórico de Documentos</h3>
+                        <p>Guarde todos os projetos e arquivos originais e acompanhe quais itens de cada documento já foram orçados e comprados.</p>
+                    </div>
+
+                    <div class="feature-item-card">
+                        <div class="feature-icon-box bg-slate">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <h3>Nuvem Segura</h3>
+                        <p>Seus dados estão protegidos com criptografia de ponta a ponta e backups automáticos. Acesse tudo pelo celular ou computador.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-section" id="precos">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Planos adaptados ao seu tamanho</h2>
+                    <p class="section-description">Seja para reformar sua casa ou gerenciar múltiplos canteiros de grandes construtoras.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Autônomo</h3>
+                            <span class="price">R$ 0</span>
+                            <p class="price-period">grátis para sempre</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check" class="check-icon"></i> 1 Obra ativa</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Extração de 3 documentos/mês</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Até 3 etapas por obra</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Exportação básica em CSV</li>
+                        </ul>
+                        <a href="dashboard.html" class="btn btn-secondary w-full">Começar Agora</a>
+                    </div>
+
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Mais Popular</div>
+                        <div class="pricing-header">
+                            <h3>Profissional</h3>
+                            <span class="price">R$ 149</span>
+                            <p class="price-period">por mês</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check" class="check-icon"></i> Até 5 Obras simultâneas</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Extração de documentos ILIMITADA</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Etapas ilimitadas por obra</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Exportação em CSV, Excel e PDF</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Suporte prioritário via chat</li>
+                        </ul>
+                        <a href="dashboard.html" class="btn btn-primary w-full btn-glow">Experimentar Grátis</a>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Construtora</h3>
+                            <span class="price">R$ 399</span>
+                            <p class="price-period">por mês</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check" class="check-icon"></i> Obras ILIMITADAS</li>
+                            <li><i data-lucide="check" class="check-icon"></i> IA avançada (com leitura de plantas)</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Múltiplos usuários por obra</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Integração direta de compras com ERP</li>
+                            <li><i data-lucide="check" class="check-icon"></i> Gerente de contas dedicado</li>
+                        </ul>
+                        <a href="dashboard.html" class="btn btn-secondary w-full">Acessar Painel</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-bottom-section">
+            <div class="container cta-container">
+                <div class="cta-card">
+                    <h2>Pronto para transformar a gestão de insumos das suas obras?</h2>
+                    <p>Crie sua conta hoje, faça o upload do seu primeiro memorial e sinta a diferença no seu dia a dia.</p>
+                    <a href="dashboard.html" class="btn btn-primary btn-lg btn-glow">Acessar Painel Gratuitamente</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo-group">
+                    <i data-lucide="hard-hat" class="logo-icon"></i>
+                    <span class="logo-text">Obra<span class="highlight">Flow</span></span>
+                </a>
+                <p>Facilitando a rotina do canteiro de obras através da tecnologia e inteligência artificial.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="social-link"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4>Produto</h4>
+                    <a href="#como-funciona">Como funciona</a>
+                    <a href="#recursos">Recursos</a>
+                    <a href="#precos">Preços</a>
+                    <a href="dashboard.html">Painel</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Empresa</h4>
+                    <a href="#">Sobre Nós</a>
+                    <a href="#">Carreiras</a>
+                    <a href="#">Contato</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Segurança</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 ObraFlow. Todos os direitos reservados. Feito com tecnologia de Spec-Driven Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Link -->
+    <script src="app.js"></script>
+</body>
+</html>

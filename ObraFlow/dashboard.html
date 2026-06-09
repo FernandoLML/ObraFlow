@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ObraFlow | Painel Operacional - Insumos e Etapas</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="dashboard.css">
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i data-lucide="hard-hat" class="brand-icon"></i>
+                <span>Obra<span class="highlight">Flow</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i data-lucide="home"></i>
+                    <span>Início</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>Visão Geral</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layers"></i>
+                    <span>Insumos & Etapas</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="file-text"></i>
+                    <span>Documentos</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="users"></i>
+                    <span>Fornecedores</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="project-info-mini">
+                    <span class="label">Plano Ativo</span>
+                    <span class="value">Profissional Demo</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="header-left">
+                    <i data-lucide="folder-open" class="project-icon"></i>
+                    <h2>Obra: <span class="project-name">Residencial Alfa</span></h2>
+                    <span class="sync-status">
+                        <span class="status-dot"></span> Sincronizado via IA
+                    </span>
+                </div>
+                
+                <div class="header-right">
+                    <button class="btn-theme-toggle" title="Notificações">
+                        <i data-lucide="bell"></i>
+                    </button>
+                    <div class="user-badge">
+                        <div class="user-avatar">FA</div>
+                        <div class="user-info">
+                            <span class="user-name">Fernand Alves</span>
+                            <span class="user-role">Mestre de Obras</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body Workspace -->
+            <main class="workspace-body">
+                <div class="workspace-grid">
+                    
+                    <!-- Column 1: AI Extractions -->
+                    <div class="workspace-column">
+                        <div class="card-header-group">
+                            <h3><i data-lucide="cpu" class="neon-icon"></i> Extração Inteligente de Materiais</h3>
+                            <span class="badge" id="materials-count-badge">0 itens</span>
+                        </div>
+                        
+                        <!-- Upload Document Card with dotted neon border -->
+                        <div class="upload-neon-card" id="upload-card">
+                            <input type="file" id="dashboard-file-input" style="display: none;" accept=".pdf,.xlsx,.docx,.csv">
+                            <div class="upload-inner" onclick="document.getElementById('dashboard-file-input').click()">
+                                <i data-lucide="upload-cloud" class="upload-arrow"></i>
+                                <h4>Arraste seu Memorial Descritivo ou Tabela</h4>
+                                <p>PDF, Excel ou Word (Máx 15MB)</p>
+                                <span class="or-divider">ou</span>
+                                <button class="btn btn-primary btn-sm">Selecionar Arquivo</button>
+                            </div>
+                            
+                            <div class="upload-sample-prompt">
+                                <span class="prompt-text">Quer testar com um arquivo simulado?</span>
+                                <button class="btn btn-secondary btn-sm" id="btn-load-dashboard-sample">Carregar Arquivo Exemplo</button>
+                            </div>
+                        </div>
+
+                        <!-- Scan Animation Overlay -->
+                        <div class="dashboard-scanner-overlay hidden" id="dashboard-scanner-overlay">
+                            <div class="scanner-ring-container">
+                                <i data-lucide="cog" class="cog-icon spin-animation"></i>
+                                <div class="scanning-bar"></div>
+                            </div>
+                            <h4>Lendo arquivo pelo motor OCR/IA...</h4>
+                            <p id="dashboard-scan-text">Mapeando tabelas e colunas...</p>
+                            <div class="dashboard-progress-container">
+                                <div class="dashboard-progress-fill" id="dashboard-progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- Active File info (Shown after upload/scan) -->
+                        <div class="active-file-card hidden" id="active-file-card">
+                            <div class="file-icon-wrapper">
+                                <i data-lucide="file-check-2"></i>
+                            </div>
+                            <div class="file-details">
+                                <h4 id="active-file-name">Memorial_Residencial_Alfa.pdf</h4>
+                                <p id="active-file-size">5.4 MB • Extraído com Sucesso</p>
+                            </div>
+                            <button class="btn-clear-file" id="btn-clear-file" title="Excluir Arquivo">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Extracted Materials List -->
+                        <div class="materials-list-wrapper">
+                            <div class="list-section-header">
+                                <span>Insumo / Quantidade</span>
+                                <span>Status</span>
+                            </div>
+                            
+                            <div class="dashboard-materials-list" id="dashboard-materials-list">
+                                <div class="empty-list-state">
+                                    <i data-lucide="arrow-up-circle"></i>
+                                    <p>Faça upload de um documento ou carregue o arquivo de exemplo para extrair os materiais da obra.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Stages Manager -->
+                    <div class="workspace-column">
+                        <div class="card-header-group">
+                            <h3><i data-lucide="calendar-range" class="neon-icon"></i> Etapas da Obra</h3>
+                            <button class="btn btn-secondary btn-sm" id="btn-toggle-add-stage">
+                                <i data-lucide="plus"></i> Nova Etapa
+                            </button>
+                        </div>
+
+                        <!-- Add Stage input panel -->
+                        <div class="add-stage-panel hidden" id="add-stage-panel">
+                            <div class="add-stage-form">
+                                <input type="text" id="new-stage-input" placeholder="Ex: Instalações Elétricas" maxlength="40">
+                                <div class="form-actions">
+                                    <button class="btn btn-secondary btn-sm" id="btn-cancel-stage">Cancelar</button>
+                                    <button class="btn btn-primary btn-sm" id="btn-save-stage">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="allocation-instruction">
+                            <i data-lucide="info"></i>
+                            Selecione um insumo extraído à esquerda e, em seguida, clique em uma etapa abaixo para vinculá-lo.
+                        </p>
+
+                        <!-- Stages List Container -->
+                        <div class="dashboard-stages-list" id="dashboard-stages-list">
+                            <!-- Stages cards will be injected dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+
+            <!-- Persistent Bottom Action Bar -->
+            <footer class="bottom-action-bar">
+                <div class="action-bar-left">
+                    <div class="success-glowing-indicator">
+                        <span class="pulse-ring"></span>
+                        <i data-lucide="check-square" class="success-icon-active"></i>
+                    </div>
+                    <div class="list-status-info">
+                        <h4>Lista de Compras Pronta</h4>
+                        <p id="allocated-count-text">0 de 0 insumos alocados a etapas da obra.</p>
+                    </div>
+                </div>
+                
+                <div class="action-bar-right">
+                    <button class="btn btn-primary btn-lg btn-glow" id="btn-dashboard-export" disabled>
+                        <i data-lucide="download"></i> Exportar Lista de Compras (CSV)
+                    </button>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- JS Link -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
